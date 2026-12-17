@@ -436,12 +436,13 @@ with left_col:
         icon="target",
     )
     for idx, rec in enumerate(prediction.recommendations):
-        card_col, btn_col = st.columns([4.6, 1.25], vertical_alignment="center")
+        card_col, btn_col = st.columns([4.1, 1.35], vertical_alignment="center")
         with card_col:
             _render_recommendation_card(rec, product_prices.get(rec.product, 0.0))
         with btn_col:
             st.button(
-                "Savatga qo'shish",
+                "Qo'shish",
+                icon=":material/add_circle:",
                 key=f"add_rec_{idx}_{rec.product}",
                 on_click=_add_item_to_basket,
                 args=(rec.product,),

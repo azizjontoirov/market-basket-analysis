@@ -195,8 +195,8 @@ def get_brand_mark_svg(size: int = 34) -> str:
 def build_inline_sparkline_svg(
     values: list[float],
     *,
-    width: int = 86,
-    height: int = 24,
+    width: int = 64,
+    height: int = 20,
     stroke_color: str = PALETTE.primary,
 ) -> str:
     """Generate a minimalist vector sparkline image tag for executive KPI cards."""

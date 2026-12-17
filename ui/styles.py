@@ -138,6 +138,7 @@ def inject_corporate_styles() -> None:
             flex-direction: column;
             justify-content: space-between;
             min-height: 118px;
+            overflow: hidden;
         }}
 
         .mba-kpi-card--accent {{
@@ -191,8 +192,9 @@ def inject_corporate_styles() -> None:
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.5rem;
-            min-height: 24px;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            min-height: 22px;
         }}
 
         .mba-kpi-delta {{
