@@ -2,16 +2,29 @@
 
 from __future__ import annotations
 
+import base64
+
 from config.settings import PALETTE
 
 
-def _svg_wrap(paths: str, *, size: int = 18, color: str = "currentColor") -> str:
+def _svg_to_img_tag(svg_markup: str, *, width: int, height: int) -> str:
+    """Wrap raw SVG markup in a base64 img tag so Streamlit's HTML sanitizer preserves vector icons."""
+    encoded = base64.b64encode(svg_markup.encode("utf-8")).decode("ascii")
     return (
+        f'<img src="data:image/svg+xml;base64,{encoded}" '
+        f'width="{width}" height="{height}" alt="" '
+        'style="display:block;flex-shrink:0;" />'
+    )
+
+
+def _svg_wrap(paths: str, *, size: int = 18, color: str = "currentColor") -> str:
+    svg_markup = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
         f'viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="1.8" '
-        f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'stroke-linecap="round" stroke-linejoin="round">'
         f"{paths}</svg>"
     )
+    return _svg_to_img_tag(svg_markup, width=size, height=size)
 
 
 _ICON_PATHS: dict[str, str] = {
@@ -160,10 +173,10 @@ def get_payment_icon_svg(payment_method: str, *, size: int = 16, color: str = PA
 
 
 def get_brand_mark_svg(size: int = 34) -> str:
-    """Return the corporate geometric brand mark SVG for sidebar and report headers."""
-    return (
+    """Return the corporate geometric brand mark image tag for sidebar and report headers."""
+    svg_markup = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
-        'viewBox="0 0 36 36" fill="none" aria-hidden="true">'
+        'viewBox="0 0 36 36" fill="none">'
         f'<rect x="1" y="1" width="34" height="34" rx="8" fill="{PALETTE.primary}"/>'
         '<path d="M10 14.5H26L24.3 23.4C24.15 24.2 23.45 24.8 22.63 24.8H13.37'
         'C12.55 24.8 11.85 24.2 11.7 23.4L10 14.5Z" '
@@ -176,6 +189,7 @@ def get_brand_mark_svg(size: int = 34) -> str:
         'stroke="#5EEAD4" stroke-width="1.45" stroke-linecap="round"/>'
         "</svg>"
     )
+    return _svg_to_img_tag(svg_markup, width=size, height=size)
 
 
 def build_inline_sparkline_svg(
@@ -185,7 +199,7 @@ def build_inline_sparkline_svg(
     height: int = 24,
     stroke_color: str = PALETTE.primary,
 ) -> str:
-    """Generate a minimalist inline SVG trend sparkline for executive KPI cards."""
+    """Generate a minimalist vector sparkline image tag for executive KPI cards."""
     if len(values) < 2:
         return ""
 
@@ -212,12 +226,13 @@ def build_inline_sparkline_svg(
     )
     last_x, last_y = coords[-1]
 
-    return (
+    svg_markup = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" fill="none" aria-hidden="true">'
-        f'<polygon points="{area_points}" fill="{stroke_color}" fill-opacity="0.10"/>'
+        f'viewBox="0 0 {width} {height}" fill="none">'
+        f'<polygon points="{area_points}" fill="{stroke_color}" fill-opacity="0.12"/>'
         f'<polyline points="{polyline_points}" stroke="{stroke_color}" '
         'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
         f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="2.2" fill="{stroke_color}"/>'
         "</svg>"
     )
+    return _svg_to_img_tag(svg_markup, width=width, height=height)
